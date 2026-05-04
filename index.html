@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hola Mundo - Profe Fabián</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hologram-color: rgba(0, 243, 255, 0.6);
+            --hologram-glow: rgba(0, 243, 255, 0.8);
+        }
+
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efecto de Fondo de Estrellas */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        /* Contenedor del Holograma */
+        .hologram-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .planet-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px var(--hologram-glow)) hue-rotate(180deg) brightness(1.2);
+            animation: rotate 20s linear infinite, flicker 3s infinite;
+            opacity: 0.8;
+            mix-blend-mode: screen;
+        }
+
+        /* Líneas de escaneo del holograma */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 243, 255, 0.1) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.3;
+        }
+
+        /* Animación de Rotación */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animación de Parpadeo (Flicker) */
+        @keyframes flicker {
+            0% { opacity: 0.7; transform: scale(1); }
+            5% { opacity: 0.4; transform: scale(1.02); }
+            10% { opacity: 0.8; transform: scale(1); }
+            15% { opacity: 0.9; transform: scale(0.98); }
+            25% { opacity: 0.7; transform: scale(1.01); }
+            80% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        /* Efecto de resplandor en el suelo */
+        .glow-base {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 20px;
+            background: var(--hologram-glow);
+            filter: blur(40px);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .content {
+            text-align: center;
+            z-index: 20;
+            margin-top: 2rem;
+        }
+
+        .glitch-text {
+            font-weight: 700;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-shadow: 0 0 10px var(--hologram-glow);
+            color: #00f3ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="flex flex-col items-center">
+        <!-- Contenedor del Planeta -->
+        <div class="hologram-container">
+            <div class="scanlines"></div>
+            <!-- Usamos una imagen de la Tierra desde Unsplash -->
+            <img 
+                src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1000&auto=format&fit=crop" 
+                alt="Planeta Holograma" 
+                class="planet-img"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/2072/2072130.png'"
+            >
+            <div class="glow-base"></div>
+        </div>
+
+        <!-- Texto Informativo -->
+        <div class="content">
+            <h1 class="glitch-text mb-2">¡HOLA MUNDO!</h1>
+            <p class="text-cyan-200 text-lg font-light tracking-widest opacity-80 uppercase">
+                Bienvenido, Profe Fabián
+            </p>
+            <div class="mt-8 flex gap-4 justify-center">
+                <span class="h-1 w-8 bg-cyan-500 rounded-full animate-pulse"></span>
+                <span class="h-1 w-16 bg-cyan-400 rounded-full animate-pulse delay-75"></span>
+                <span class="h-1 w-8 bg-cyan-500 rounded-full animate-pulse delay-150"></span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
